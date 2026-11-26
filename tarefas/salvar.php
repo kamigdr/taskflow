@@ -1,4 +1,3 @@
-
 <?php
 require '../config/database.php';
 
@@ -14,7 +13,7 @@ $status = $_POST['status'] ?? 'Pendente';
 
 
 if ($titulo === '' || $responsavel === '' || $prazo === '') {
-    header('Location: form.php?erro=1');
+    header('Location: form.php' . ($id ? "?id=$id&erro=1" : "?erro=1"));
     exit;
 }
 
